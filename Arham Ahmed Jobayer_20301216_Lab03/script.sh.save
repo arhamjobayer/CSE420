@@ -1,0 +1,18 @@
+
+
+
+#!/bin/bash
+
+yacc -d -y --debug --verbose 20301216.y
+echo 'Generated the parser C file as well the header file'
+g++ -w -c -o y.o y.tab.c
+echo 'Generated the parser object file'
+flex 20301216.l
+echo 'Generated the scanner C file'
+g++ -fpermissive -w -c -o l.o lex.yy.c
+echo 'Generated the scanner object file'
+g++ y.o l.o -o a.out
+echo 'All ready, running'
+./a.out input.c
+echo 'logfile'
+cat 20301216_log.txt
